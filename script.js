@@ -1,0 +1,122 @@
+function clickEvent(){
+    //　設定要素の取り込み
+    const message = document.getElementById("message").value;
+    const textColor = document.getElementById("textColor").value;
+    const bgColor = document.getElementById("bgColor").value;
+    const mode = document.querySelector('input[name="mode"]:checked').value;
+
+    //　画面に反映
+    const display = document.getElementById("display");
+
+    display.textContent = message;
+    display.style.color = textColor;
+    signage.style.backgroundColor = bgColor;
+
+    //　画面切り替え
+    editor.hidden = true;
+    signage.hidden = false;
+
+    //　文字サイズ調整
+    adjustFontSize(mode);
+
+    //　アニメーション
+    if (mode === "scroll") {
+        adjustSpeed();
+        display.classList.add("scrolling");
+    } else {
+        display.classList.remove("scrolling");
+    }
+
+    // 時刻表示
+    if (clockMode) {
+    display.textContent = getTime();
+
+    timerId = setInterval(() => {
+        display.textContent = getTime();
+    }, 1000);
+}
+}
+
+function adjustFontSize(mode) {
+    const display = document.getElementById("display");
+
+    let size = signage.clientHeight;
+    display.style.fontSize = size + "px";
+    
+    if (mode === "scroll") {
+        return;
+    }
+
+    while (display.scrollWidth > signage.clientWidth * 0.95 && size > 1) {
+        size--;
+        display.style.fontSize = size + "px";
+    }
+}
+
+function adjustSpeed() {
+    const display = document.getElementById("display");
+    const distance = signage.clientWidth + display.scrollWidth;
+    const speed = 500;
+    const duration = distance / speed;
+
+    display.style.animationDuration = duration + "s";
+}
+
+function getTime() {
+    return new Date().toLocaleTimeString("ja-JP", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+}
+
+
+
+const editor = document.getElementById("editor");
+const signage = document.getElementById("signage");
+const back = document.getElementById("back");
+
+
+document.getElementById("start").addEventListener("click", clickEvent);
+
+// 画面タップでボタンを表示
+signage.addEventListener("click", () => {
+    back.hidden = false;
+});
+
+// 編集画面に戻る
+back.addEventListener("click", (event) => {
+    event.stopPropagation();
+    signage.hidden = true;
+    editor.hidden = false;
+    back.hidden = true;
+
+    clearInterval(timerId);
+    timerId = null;
+});
+
+let clockMode = false;
+let timerId = null;
+
+document.getElementById("clock").addEventListener("click", () => {
+    clockMode = true;
+    document.getElementById("message").value = getTime();
+});
+
+document.getElementById("message").addEventListener("input", () => {
+    clockMode = false;
+});
+
+window.addEventListener("resize", () => {
+    if (!signage.hidden) {
+        const mode = document.querySelector(
+            'input[name="mode"]:checked'
+        ).value;
+
+        adjustFontSize(mode);
+
+         if (mode === "scroll") {
+            adjustSpeed();
+        }
+    }
+});

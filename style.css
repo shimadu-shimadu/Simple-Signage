@@ -1,0 +1,147 @@
+/* ===== 全体設定 ===== */
+
+html {
+    background-color: gray;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    color: black;
+}
+
+button {
+    padding: 12px;
+    font-size: 16px;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+
+/* ===== 編集画面 ===== */
+
+#editor {
+    width: 100%;
+    max-width: 400px;
+    min-height: 100dvh;
+    margin: auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #e2e8f0;
+    box-shadow: 0 0 20px #00000015;
+}
+
+#editor h1 {
+    text-align: center;
+    letter-spacing: 4px;
+    color: #c0ffee;
+    background-color:#94a3b8;
+}
+
+/* ===== カード ===== */
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.option:last-child {
+    border-bottom: none;
+}
+
+
+/* ===== 入力欄・設定ボタン ===== */
+
+#message {
+    width: 100%;
+    font-size: 20px;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#clock {
+    width: 100%;
+    margin-top: 12px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#editor input[type="color"] {
+    width: 56px;
+    height: 36px;
+    cursor: pointer;
+}
+
+#start {
+    width: 100%;
+    margin-top: 24px;
+    background: #222;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 18px;
+    font-weight: bold;
+}
+
+
+/* ===== サイネージ画面 ===== */
+
+#signage {
+    width: 100vw;
+    height: 100dvh;
+}
+
+#signage:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#display {
+    white-space: nowrap;
+    margin: 0;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+#back {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+}
+
+
+/* ===== アニメーション ===== */
+
+@keyframes scroll {
+    from {
+        transform: translateX(calc(50vw + 50%));
+    }
+    to {
+        transform: translateX(calc(-50vw - 50%));
+    }
+}
+
+.scrolling {
+    animation: scroll 5s linear infinite;
+}

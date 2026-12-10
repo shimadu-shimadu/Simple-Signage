@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SIGNAGE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+    <div id="editor">
+        <h1>SIGNAGE</h1>
+
+        <div class="card">
+            <h3>表示する文字</h3>
+            <input type="text" id="message">
+
+            <button id = "clock">時刻を表示</button>
+        </div>
+
+        <div class="card">
+            <h3>表示設定</h3>
+
+            <div class="option">
+                <label>文字色</label>
+                <input type="color" id="textColor" value="#ffffff">
+            </div>
+
+            <div class="option">
+                <label>背景色</label>
+                <input type="color" id="bgColor" value="#000000">
+            </div>
+
+            <div class="option">
+                <label>アニメーション</label>
+                <div>
+                    <label>
+                        <input type="radio" name="mode" value="fixed" checked>固定
+                    </label>
+                    <label>
+                        <input type="radio" name="mode" value="scroll">スクロール
+                    </label>
+                </div>
+            </div>
+
+            <button id="start">表示する</button>
+        </div>
+
+   </div>
+
+    <div id="signage" hidden>
+        <button id="back" hidden>戻る</button>
+        <p id="display">テスト表示</p>
+    </div>
+</body>
+
+</html>
