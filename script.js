@@ -56,7 +56,7 @@ function adjustFontSize(mode) {
 function adjustSpeed() {
     const display = document.getElementById("display");
     const distance = signage.clientWidth + display.scrollWidth;
-    const speed = 500;
+    const speed = Number(document.getElementById("scrollSpeed").value);
     const duration = distance / speed;
 
     display.style.animationDuration = duration + "s";
@@ -120,3 +120,14 @@ window.addEventListener("resize", () => {
         }
     }
 });
+
+function updateScrollSpeedAvailability() {
+  const mode = document.querySelector('input[name="mode"]:checked');
+  document.getElementById("scrollSpeed").disabled = mode.value !== "scroll";
+}
+
+document.querySelectorAll('input[name="mode"]').forEach((radio) => {
+  radio.addEventListener("change", updateScrollSpeedAvailability);
+});
+
+updateScrollSpeedAvailability();
