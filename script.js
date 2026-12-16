@@ -131,15 +131,21 @@ document.querySelectorAll('input[name="mode"]').forEach((radio) => {
 });
 
 updateScrollSpeedAvailability();
+
+
 document.getElementById("saveFavorite").addEventListener("click", () => {
     const favorite = {
         clockMode: clockMode,
         message: document.getElementById("message").value,
         textColor: document.getElementById("textColor").value,
-        bgColor: document.getElementById("bgColor").value
+        bgColor: document.getElementById("bgColor").value,
+        mode: document.querySelector('input[name="mode"]:checked').value,
+        speed: document.getElementById("scrollSpeed").value
     };
 
     localStorage.setItem("simpleSignage.favorite", JSON.stringify(favorite));
+
+    alert("お気に入りに登録しました。");
 });
 
 document.getElementById("loadFavorite").addEventListener("click", () => {
@@ -154,4 +160,8 @@ document.getElementById("loadFavorite").addEventListener("click", () => {
     document.getElementById("message").value = clockMode ? getTime() : favorite.message;
     document.getElementById("textColor").value = favorite.textColor;
     document.getElementById("bgColor").value = favorite.bgColor;
+    const mode = favorite.mode === "scroll" ? "scroll" : "fixed";
+    document.querySelector(`input[name="mode"][value="${mode}"]`).checked = true;
+    document.getElementById("scrollSpeed").value = favorite.speed ?? "500";
+    updateScrollSpeedAvailability();
 });
