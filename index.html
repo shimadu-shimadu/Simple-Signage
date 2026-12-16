@@ -16,13 +16,17 @@
     <div id="editor">
         <h1>SIGNAGE</h1>
 
+<!--上側：文字の入力-->
         <div class="card">
             <h3>表示する文字</h3>
             <input type="text" id="message">
 
             <button id = "clock">時刻を表示</button>
+
+            <button type="button" id="loadFavorite">お気に入りを使用</button>
         </div>
 
+<!--下側：文字の設定-->
         <div class="card">
             <h3>表示設定</h3>
 
@@ -48,11 +52,15 @@
                 </div>
             </div>
 
-            <button id="start">表示する</button>
+            <button type="button" id="saveFavorite">この設定をお気に入りに登録</button>
+         
         </div>
 
+<!--スタート-->
+     <button id="start">表示する</button>
    </div>
 
+<!--サイネージ画面-->
     <div id="signage" hidden>
         <button id="back" hidden>戻る</button>
         <p id="display">テスト表示</p>

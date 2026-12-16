@@ -120,3 +120,28 @@ window.addEventListener("resize", () => {
         }
     }
 });
+
+document.getElementById("saveFavorite").addEventListener("click", () => {
+    const favorite = {
+        clockMode: clockMode,
+        message: document.getElementById("message").value,
+        textColor: document.getElementById("textColor").value,
+        bgColor: document.getElementById("bgColor").value
+    };
+
+    localStorage.setItem("simpleSignage.favorite", JSON.stringify(favorite));
+});
+
+document.getElementById("loadFavorite").addEventListener("click", () => {
+    const saved = localStorage.getItem("simpleSignage.favorite");
+    if (saved === null) {
+        alert("まだお気に入りが登録されていません。");
+        return;
+    }
+
+    const favorite = JSON.parse(saved);
+    clockMode = favorite.clockMode === true;
+    document.getElementById("message").value = clockMode ? getTime() : favorite.message;
+    document.getElementById("textColor").value = favorite.textColor;
+    document.getElementById("bgColor").value = favorite.bgColor;
+});
