@@ -165,3 +165,7 @@ document.getElementById("loadFavorite").addEventListener("click", () => {
     document.getElementById("scrollSpeed").value = favorite.speed ?? "500";
     updateScrollSpeedAvailability();
 });
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js");
+}
