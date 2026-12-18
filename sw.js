@@ -1,4 +1,4 @@
-const CACHE_NAME = "simple-signage-v1";
+const CACHE_NAME = "simple-signage-v2";
 
 const FILES = [
     "./",
@@ -6,9 +6,9 @@ const FILES = [
     "./style.css",
     "./script.js",
     "./manifest.json",
-    "./icon-192.png",
-    "./icon-512.png",
-    "./icon-180.png"
+    "./icon/SIGNAGE-icon192.png",
+    "./icon/SIGNAGE-icon512.png",
+    "./icon/SIGNAGE-icon180.png"
 ];
 
 self.addEventListener("install", event => {
